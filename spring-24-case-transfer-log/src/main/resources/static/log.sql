@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS `log`;
+
+CREATE TABLE `log` (
+  `id`          INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  `info`        VARCHAR(200) NOT NULL          COMMENT '日志信息',
+  `create_time` TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
+);
