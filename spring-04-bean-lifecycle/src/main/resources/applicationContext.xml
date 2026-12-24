@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!--
+  Bean 生命周期
+    - init-method: 设置 bean 初始化生命周期回调函数
+    - destroy-method: 设置 bean 销毁生命周期回调函数, 仅适用于单例对象
+   -->
+  <bean id="bookDao" class="org.example.dao.impl.BookDaoImpl" init-method="init" destroy-method="destroy"/>
+
+  <bean id="bookService" class="org.example.service.impl.BookServiceImpl">
+    <property name="bookDao" ref="bookDao"/>
+  </bean>
+</beans>

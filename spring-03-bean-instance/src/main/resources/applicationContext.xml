@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!-- 构造方法实例化 bean -->
+  <bean id="bookDao" class="org.example.dao.impl.BookDaoImpl"/>
+
+  <!-- 静态工厂方法实例化 bean -->
+  <bean id="orderDao" class="org.example.factory.OrderDaoFactory" factory-method="createOrderDao"/>
+
+  <!-- 实例工厂实例化 bean -->
+  <bean id="userDaoFactory" class="org.example.factory.UserDaoFactory"/>
+  <bean id="userDao" factory-bean="userDaoFactory" factory-method="createUserDao"/>
+
+  <!-- FactoryBean 实例化 bean -->
+  <bean id="roleDao" class="org.example.factory.RoleDaoFactoryBean"/>
+</beans>
