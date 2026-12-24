@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!-- lazy-init="true" 代表延迟加载, 即在第一次使用时才会加载, 而不是在容器启动时就加载 -->
+  <bean id="bookDao" class="org.example.dao.impl.BookDaoImpl" lazy-init="true"/>
+  <bean id="userDao" class="org.example.dao.impl.UserDaoImpl"/>
+</beans>
