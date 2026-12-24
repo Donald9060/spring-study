@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!--
+    name: 为 bean 指定别名, 可以指定多个别名, 用 逗号, 分号, 空格 进行分隔
+    scope: 为 bean 设置作用范围, 默认为 singleton (单例), 可选值: singleton, prototype (非单例) 等
+   -->
+  <bean id="bookDao" name="dao1, dao2" class="org.example.dao.impl.BookDaoImpl" scope="prototype"/>
+
+  <bean id="bookService" name="service" class="org.example.service.impl.BookServiceImpl">
+    <!--
+      name: 注入的属性名, setter 方法的属性名
+      ref: 注入的 bean 的 id
+     -->
+    <property name="bookDao" ref="bookDao"/>
+  </bean>
+</beans>
