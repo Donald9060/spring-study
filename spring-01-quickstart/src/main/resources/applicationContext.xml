@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!--
+    id: bean 的唯一标识, 不能重复
+    class: bean 的全类名
+   -->
+  <bean id="bookDao" class="org.example.dao.impl.BookDaoImpl"/>
+
+  <!-- DI: 依赖注入 -->
+  <bean id="bookService" class="org.example.service.impl.BookServiceImpl">
+    <!--
+      name: 注入的属性名, setter 方法的属性名
+      ref: 注入的 bean 的 id
+     -->
+    <property name="bookDao" ref="bookDao"/>
+  </bean>
+</beans>
