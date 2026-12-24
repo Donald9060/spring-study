@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!--
+    autowire: 开启自动装配, 通常使用按类型装配
+      - byType: 按类型装配, 会自动查找容器中与 属性类型 相同的 bean 进行装配
+      - byName: 按名称装配, 会自动查找容器中与 属性名称 相同的 bean 进行装配
+      - constructor: 构造器自动装配, 会自动查找容器中与 构造器参数类型 相同的 bean 进行装配
+   -->
+  <!-- 类型是 BookDao/BookDaoImpl -->
+  <bean class="org.example.dao.impl.BookDaoImpl"/>
+  <bean id="bookService" class="org.example.service.impl.BookServiceImpl" autowire="byType"/>
+</beans>

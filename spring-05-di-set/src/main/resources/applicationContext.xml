@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!-- 注入简单类型 (基本数据类型 和 String) -->
+  <bean id="bookDao" class="org.example.dao.impl.BookDaoImpl">
+    <!--
+      property: 注入属性
+        - name: 注入的属性名, 实际是 set 方法对应的名称
+        - value: 注入简单类型的值
+     -->
+    <property name="connectionNumber" value="1"/>
+    <property name="databaseName" value="mysql"/>
+  </bean>
+
+  <!-- 注入引用类型 -->
+  <bean id="bookService" class="org.example.service.impl.BookServiceImpl">
+    <property name="bookDao" ref="bookDao"/>
+  </bean>
+</beans>

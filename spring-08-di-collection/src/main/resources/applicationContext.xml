@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <bean id="bookDao" class="org.example.dao.impl.BookDaoImpl">
+    <!-- 数组注入 -->
+    <property name="array">
+      <array>
+        <value>1</value>
+        <value>2</value>
+        <value>3</value>
+      </array>
+    </property>
+    <!-- list 集合注入 -->
+    <property name="list">
+      <list>
+        <value>张三</value>
+        <value>李四</value>
+        <value>王五</value>
+      </list>
+    </property>
+    <!-- set 集合注入 -->
+    <property name="set">
+      <set>
+        <value>张三</value>
+        <value>李四</value>
+        <value>王五</value>
+      </set>
+    </property>
+    <!-- map 集合注入 -->
+    <property name="map">
+      <map>
+        <entry key="country" value="中国"/>
+        <entry key="province" value="湖南省"/>
+        <entry key="city" value="长沙市"/>
+      </map>
+    </property>
+    <!-- properties 注入 -->
+    <property name="properties">
+      <props>
+        <prop key="country">中国</prop>
+        <prop key="province">湖南省</prop>
+        <prop key="city">长沙市</prop>
+      </props>
+    </property>
+  </bean>
+</beans>

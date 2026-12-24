@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <bean id="bookDao" class="org.example.dao.impl.BookDaoImpl">
+    <!--
+    注入简单类型
+      - type: 指定类型, 用于区分重载的构造方法
+      - index: 指定参数的位置, 从 0 开始
+     -->
+    <constructor-arg index="0" type="int" name="connectionNumber" value="1"/>
+    <constructor-arg index="1" type="java.lang.String" name="databaseName" value="mysql"/>
+  </bean>
+
+  <bean id="bookService" class="org.example.service.impl.BookServiceImpl">
+    <!-- 注入引用类型 -->
+    <constructor-arg name="bookDao" ref="bookDao"/>
+  </bean>
+</beans>
